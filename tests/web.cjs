@@ -69,6 +69,16 @@ function serve(port) {
       await target.waitForLoadState('domcontentloaded', { timeout: 20000 });
       const title = await target.title();
       if (!title.trim()) throw new Error('empty scene title for ' + id);
+      if (id === 'garden') {
+        const chooser = await target.evaluate(() => {
+          const box = document.getElementById('kinds').getBoundingClientRect();
+          const rows = [...document.querySelectorAll('#kinds button')].map(b => b.getBoundingClientRect());
+          return { height: box.height, pitch: rows[1].y - rows[0].y };
+        });
+        if (chooser.height > 400 || chooser.pitch > 80) {
+          throw new Error('garden chooser rows stretched: ' + JSON.stringify(chooser));
+        }
+      }
       console.log('PASS scene', id, '-', title);
       await page.locator('#back').click();
       await page.waitForFunction(() => !document.getElementById('lobby').hidden);

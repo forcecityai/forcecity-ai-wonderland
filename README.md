@@ -1,10 +1,13 @@
 # 原力城市 · AI奇境 / ForceCity AI Wonderland
 
-统一入口 V2.0.1，服务原力城市线下互动大屏。当前开放 8 个世界，后续可以逐个接入新场景。
+统一入口 V2.0.2，服务原力城市线下互动大屏。当前开放 8 个世界，后续可以逐个接入新场景。
 
-下载 [ForceCity_8_201.zip](./ForceCity_8_201.zip)，完整解压后打开 index.html。推荐使用桌面 Chrome / Edge。部分场景的识别模型需要联网，摄像头和麦克风需要浏览器授权。
+下载 [ForceCity_8_202.zip](./ForceCity_8_202.zip)，完整解压后打开 index.html。推荐使用桌面 Chrome / Edge。部分场景的识别模型需要联网，摄像头和麦克风需要浏览器授权。
 
 官网公开网页版：<https://forcecity.cn/demo/ai-wonderland/>。网页版由 `python build_web.py` 生成按场景拆分加载的 `dist-web/`（首屏不再内嵌 8 个场景），发布流程见 [deploy/README.md](./deploy/README.md)。离线单文件版仍由 `python build.py` 生成 `index.html` 并打包为 ZIP。
+
+## 2.0.2
+修复 Safari 中「AI 情绪花园」左侧花种菜单行距被拉伸的问题，并保持短屏下不遮挡花朵。
 
 ## 2.0.1
 修正花种菜单在短屏遮挡花朵的问题。原力觉醒按肩部中心取景，单人跟随主角，双人对齐两人中点。

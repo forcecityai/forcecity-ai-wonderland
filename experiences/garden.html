@@ -39,8 +39,8 @@ footer{background:linear-gradient(transparent,#04091ae6)}
  dialog button,dialog a{padding:8px 7px;font-size:12px} .row button{padding:8px}nav button{padding:9px}}
 @media(max-height:540px){.line{margin-bottom:6px}#preview{max-width:140px}#preview video{max-height:22vh} #info{line-height:1.2}#preview p{display:none}#again{padding:6px 9px}}
 
-/* Never stretch the chooser between a top and a bottom constraint. */
-#kinds{height:max-content;align-items:center;bottom:auto}
+/* Keep the chooser content-sized; Safari stretches auto grid rows in a fixed grid. */
+#kinds{height:auto;align-content:start;grid-auto-rows:max-content;align-items:center;bottom:auto}
 #kinds button{backdrop-filter:none}
 @media(min-width:761px) and (min-height:541px){
  #kinds{display:grid;grid-template-columns:1fr;top:53%;bottom:auto;left:3%;transform:translateY(-50%);gap:clamp(2px,.55vh,6px);padding:5px;max-width:22vw}
