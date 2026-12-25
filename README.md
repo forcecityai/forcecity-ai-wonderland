@@ -4,6 +4,8 @@
 
 下载 [ForceCity_8_201.zip](./ForceCity_8_201.zip)，完整解压后打开 index.html。推荐使用桌面 Chrome / Edge。部分场景的识别模型需要联网，摄像头和麦克风需要浏览器授权。
 
+官网公开网页版：<https://forcecity.cn/demo/ai-wonderland/>。网页版由 `python build_web.py` 生成按场景拆分加载的 `dist-web/`（首屏不再内嵌 8 个场景），发布流程见 [deploy/README.md](./deploy/README.md)。离线单文件版仍由 `python build.py` 生成 `index.html` 并打包为 ZIP。
+
 ## 2.0.1
 修正花种菜单在短屏遮挡花朵的问题。原力觉醒按肩部中心取景，单人跟随主角，双人对齐两人中点。
 
@@ -63,6 +65,7 @@
 1. 在 experiences/ 增加或替换独立体验 HTML。
 2. 在 experiences.json 注册 id、名称、交互、版本、简介、封面；新增封面置于 covers/，已有卡片自动排版，无需修改大厅逻辑。
 3. 运行 python build.py，生成完整自包含 index.html，再测试并提交。build 在每个体验快照加载时注入资源释放桥接；不会修改原项目源文件。
+   官网网页版另运行 `python build_web.py` 生成 `dist-web/`，保持同一场景源与桥接，点位场景按需加载。
 4. 维护一个大厅发布版本；更新某一体验时可单独升级该场景，而不影响其他体验。
 
 ## 文件
@@ -71,6 +74,7 @@
 - src/ — 大厅模板、样式、交互、媒体清理桥接。
 - covers/ — 体验视觉封面（城市与海底场景沿用原项目素材；圣诞树和声音封面为实时生成的粒子动画）。
 - experiences.json — 场景注册表。
-- build.py — 构建入口。
+- build.py — 自包含单文件构建入口；build_web.py — 官网按场景拆分构建入口。
 - serve.py / Start_ForceCity.bat — 本地运行入口。
 - tests/verify.py — 构建与源文件一致性验证。
+- deploy/ — 官网网页版 Nginx 配置、激活与回退脚本、发布说明。

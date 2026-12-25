@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>原力城市 · AI奇境</title>
+<style>
+/* CSS */
+</style>
+</head>
+<body>
+<section id="lobby" class="lobby" aria-label="AI互动体验大厅">
+ <header class="masthead">
+  <div class="brand"><span class="brand-accent" aria-hidden="true"></span><div><strong>原力城市</strong><small>FORCECITY AI</small></div><span class="brandsep"></span><span class="venue">AI 互动体验中心</span></div>
+  <button id="deviceCheck" type="button" class="outline" style="margin-left:auto">设备检测</button>
+  <button class="outline fullscreen" type="button" aria-label="全屏显示"><span class="full-icon">⛶</span> 全屏</button>
+ </header>
+ <main class="main">
+  <div class="intro"><div><div class="eyebrow"><span></span> FORCECITY WONDERLAND</div><h1>AI<span>奇境</span></h1></div><p>第一次来？从一个微笑开始。<br>也可以直接点选喜欢的场景。</p><button id="begin">从情绪花园出发　→</button></div>
+  <div class="gallery" id="gallery" aria-label="选择体验项目"></div>
+ </main>
+ <footer class="footer"><span><i></i> 原力城市 · 天津</span><span>学 AI · 用 AI · 创 AI，就来原力城市</span><span>共 8 站　·　自由探索</span></footer>
+</section>
+<section id="stage" class="stage" aria-label="互动场景" hidden>
+ <header class="stagebar"><button type="button" id="back" class="back"><span aria-hidden="true">←</span> 返回大厅</button><div class="stage-heading"><span class="live-dot"></span><strong id="sceneTitle"></strong><small id="sceneMethod"></small></div><button id="nextScene" class="outline">下一站</button><button class="outline" id="restart" type="button">重新开始</button><button class="outline fullscreen" type="button"><span aria-hidden="true">⛶</span> 全屏</button></header>
+ <div class="framehost" id="framehost"><div id="loading" class="loading" hidden><div class="spinner"></div><p>正在开启奇境…</p></div></div>
+</section>
+<dialog id="devices" aria-labelledby="checkTitle"><div class="dialog-inner">
+<h2 id="checkTitle">设备检测</h2><p id="environment" style="overflow-wrap:anywhere"></p>
+<div style="justify-content:flex-start;flex-wrap:wrap"><button class="outline" data-device="camera">测试摄像头</button><button class="outline" data-device="microphone">测试麦克风</button></div>
+<p id="report" role="status" style="color:#a1eedf;min-height:4em"></p>
+<p>没弹窗？在 Chrome 地址栏左侧打开网站设置，检查摄像头和麦克风。Windows 用户还需允许桌面应用访问这两项设备。修改后刷新页面再试。</p>
+<div><button class="primary" id="closeCheck">关闭</button></div></div></dialog>
+<dialog id="travel"><div class="dialog-inner"><h2 id="destination"></h2><p>离开后，本场未保存的内容会清空。</p><div><button class="outline" id="stay">继续体验</button><button class="primary" id="forward">出发 →</button></div></div></dialog>
+<dialog id="confirm"><div class="dialog-inner"><h2>重新开始体验？</h2><p>本次尚未保存的创作或体验进度可能会丢失。</p><div><button class="outline" id="cancel" type="button">继续体验</button><button class="primary" id="confirmRestart" type="button">重新开始</button></div></div></dialog>
+<script id="registry" type="application/json">/* REGISTRY */</script>
+<script id="payload" type="application/json">/* PAYLOAD */</script>
+<script>/* JS */</script>
+</body>
+</html>
